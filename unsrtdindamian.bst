@@ -156,7 +156,7 @@ INTEGERS { number.label longest.label.width }
 
 STRINGS { h s t u v w }
 
-%% bei der Behandlung der Namen-Funktionsbezeichnung (Hrsg., Redakt., usw)
+%% bei der Behandlung der Namen-Funktionsbezeichnung (ed., Redakt., usw)
 STRINGS { fkt }
 
 %% fuer die label-Produktion
@@ -478,7 +478,7 @@ FUNCTION {format.names}
                   { "" * }
                   'skip$
                if$
-               t "\textsc{others}" = t "\textsc{others} (Hrsg.)" = or
+               t "\textsc{others}" = t "\textsc{others} (ed.)" = or
                   { ua.etal * }
                   { "; " * t * }
                if$
@@ -510,10 +510,10 @@ FUNCTION {format.editors}
      if$
    }
    { author empty$
-        { " (Hrsg.)" 'fkt :=
+        { " (ed.)" 'fkt :=
           editor format.names
         }
-        { " (Hrsg.)" 'fkt :=
+        { " (ed.)" 'fkt :=
           "; " * editor format.names *
         }
       if$
@@ -542,7 +542,7 @@ FUNCTION { format.authors.organization }
            { organization empty$
                { format.authors }
                { author empty$
-                   { organization capitalize " (Hrsg.)" * }
+                   { organization capitalize " (ed.)" * }
                    { author format.names }
                  if$
                }
@@ -577,7 +577,7 @@ FUNCTION { format.tr.institution }
 FUNCTION {format.ed.incoll}
 { editor empty$
      { "" }
-     { " (Hrsg.)" 'fkt :=
+     { " (ed.)" 'fkt :=
        editor format.names
      }
   if$
@@ -1190,7 +1190,7 @@ FUNCTION {format.article.crossref}
 }
 
 FUNCTION {format.crossref.editor}
- { editor #1 "{ll}" format.name$ " (Hrsg.)" *
+ { editor #1 "{ll}" format.name$ " (ed.)" *
    editor num.names$ duplicate$
    #2 >
     { pop$ ua.etal * }%% --->u. a.
@@ -1199,7 +1199,7 @@ FUNCTION {format.crossref.editor}
         { editor #2 "{ff }{vv }{ll}{ jj}" format.name$ "others" =
             { ua.etal }
 
-            { "; " * editor #2 "{vv~}{ll}" format.name$ * " (Hrsg.)" * }
+            { "; " * editor #2 "{vv~}{ll}" format.name$ * " (ed.)" * }
           if$
         }
       if$
